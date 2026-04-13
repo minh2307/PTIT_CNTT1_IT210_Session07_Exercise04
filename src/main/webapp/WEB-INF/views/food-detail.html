@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết món ăn</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+
+    .container {
+      width: 800px;
+      margin: 0 auto;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .error {
+      color: red;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #444;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      width: 220px;
+      background: #f4f4f4;
+    }
+
+    .preview {
+      margin-top: 20px;
+    }
+
+    .preview img {
+      max-width: 300px;
+      border: 1px solid #ccc;
+      padding: 5px;
+    }
+
+    .btn-back {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 16px;
+      background: #198754;
+      color: white;
+      text-decoration: none;
+    }
+
+    .btn-back:hover {
+      background: #157347;
+    }
+
+    .path {
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>CHI TIẾT MÓN ĂN</h2>
+
+  <p class="success" th:if="${successMessage}" th:text="${successMessage}"></p>
+  <p class="error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+  <div th:if="${food != null}">
+    <table>
+      <tr>
+        <th>ID</th>
+        <td th:text="${food.id}"></td>
+      </tr>
+      <tr>
+        <th>Tên món</th>
+        <td th:text="${food.name}"></td>
+      </tr>
+      <tr>
+        <th>Danh mục</th>
+        <td th:text="${food.category}"></td>
+      </tr>
+      <tr>
+        <th>Giá tiền</th>
+        <td th:text="${food.price}"></td>
+      </tr>
+      <tr>
+        <th>Mô tả</th>
+        <td th:text="${food.description}"></td>
+      </tr>
+      <tr>
+        <th>Tên file ảnh</th>
+        <td th:text="${food.imageName}"></td>
+      </tr>
+      <tr>
+        <th>Đường dẫn vật lý</th>
+        <td class="path" th:text="${food.imagePath}"></td>
+      </tr>
+    </table>
+
+    <div class="preview">
+      <p><strong>Xem trước ảnh:</strong></p>
+      <img th:src="@{'/uploads/' + ${food.imageName}}" alt="food image">
+    </div>
+  </div>
+
+  <a class="btn-back" th:href="@{/foods/add}">Quay lại trang thêm món</a>
+</div>
+</body>
+</html>
